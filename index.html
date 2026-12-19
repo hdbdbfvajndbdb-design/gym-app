@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جيم - Gym App</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;text-align:center;padding:20px}
+h1{color:#ffcc00}
+input{padding:12px;width:80%;border-radius:10px;border:none;margin:5px}
+button{padding:12px 20px;background:#ffcc00;border:none;border-radius:10px;font-weight:bold}
+.card{background:#222;padding:15px;margin:10px;border-radius:15px}
+</style>
+</head>
+<body>
+<h1>🏋️ جيم - GYM APP</h1>
+<p>سجل الأعضاء - 120 عضو</p>
+<input id="name" placeholder="اسم العضو">
+<br>
+<button onclick="add()">اضافة عضو +</button>
+<div id="list"></div>
+<script>
+let members=[];
+function add(){
+let n=document.getElementById('name').value;
+if(!n) return alert('اكتب الاسم الاول');
+members.push(n);
+document.getElementById('name').value='';
+show();
+}
+function show(){
+let h='';
+members.forEach((m,i)=>{
+h+='<div class="card">👤 '+m+' - رقم '+ (i+1) +'</div>';
+});
+document.getElementById('list').innerHTML=h;
+}
+</script>
+</body>
+</html>
