@@ -3,38 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جيم - Gym App</title>
+<title>جيم - إدارة الأعضاء</title>
 <style>
-body{font-family:Arial;background:#111;color:#fff;text-align:center;padding:20px}
-h1{color:#ffcc00}
-input{padding:12px;width:80%;border-radius:10px;border:none;margin:5px}
-button{padding:12px 20px;background:#ffcc00;border:none;border-radius:10px;font-weight:bold}
-.card{background:#222;padding:15px;margin:10px;border-radius:15px}
+*{box-sizing:border-box;font-family:Arial}
+body{background:#111;color:#fff;margin:0;padding:15px}
+h1{text-align:center;color:#ffcc00}
+input,select{width:100%;padding:12px;margin:5px 0;border-radius:10px;border:none;font-size:16px}
+button{width:100%;padding:13px;background:#ffcc00;border:none;border-radius:10px;font-weight:bold;font-size:17px;margin-top:5px}
+.card{background:#222;padding:12px;border-radius:12px;margin-top:10px}
+.paid{color:#00ff88;font-weight:bold}
+.unpaid{color:#ff4444;font-weight:bold}
+.expired{border:2px solid red}
+.small{width:auto;padding:6px 12px;margin:3px;font-size:14px}
+.del{background:#ff4444;color:#fff}
 </style>
 </head>
 <body>
-<h1>🏋️ جيم - GYM APP</h1>
-<p>سجل الأعضاء - 120 عضو</p>
+<h1>💪 جيم - الأعضاء</h1>
 <input id="name" placeholder="اسم العضو">
-<br>
-<button onclick="add()">اضافة عضو +</button>
+<input id="phone" placeholder="رقم التليفون">
+<input id="date" type="date">
+<select id="pay">
+<option value="دفع">دفع ✅</option>
+<option value="مدفعش">مدفعش ❌</option>
+</select>
+<button onclick="add()">+ اضافة عضو</button>
+<input id="search" placeholder="🔍 ابحث بالاسم..." oninput="show()">
 <div id="list"></div>
 <script>
-let members=[];
+let members = JSON.parse(localStorage.getItem("gym")||"[]");
+document.getElementById("date").valueAsDate = new Date();
 function add(){
-let n=document.getElementById('name').value;
-if(!n) return alert('اكتب الاسم الاول');
-members.push(n);
-document.getElementById('name').value='';
-show();
+let n=name.value.trim(), p=phone.value.trim(), d=date.value, payv=pay.value;
+if(!n){alert("اكتب الاسم");return;}
+let end = new Date(d); end.setMonth(end.getMonth()+1);
+members.push({n,p,d,end:end.toISOString().slice(0,10),payv});
+localStorage.setItem("gym",JSON.stringify(members));
+name.value=""; phone.value=""; show();
 }
+function del(i){ if(confirm("تمسح العضو؟")){members.splice(i,1); localStorage.setItem("gym",JSON.stringify(members)); show();} }
+function toggle(i){ members[i].payv = members[i].payv=="دفع"?"مدفعش":"دفع"; localStorage.setItem("gym",JSON.stringify(members)); show(); }
 function show(){
-let h='';
+let q = search.value.toLowerCase();
+let html="";
 members.forEach((m,i)=>{
-h+='<div class="card">👤 '+m+' - رقم '+ (i+1) +'</div>';
+if(!m.n.toLowerCase().includes(q)) return;
+let exp = new Date(m.end) < new Date();
+html+=`<div class="card ${exp?'expired':''}">
+<b>${m.n}</b> - ${m.p}<br>
+اشتراك: ${m.d} | انتهاء: ${m.end} ${exp?'⚠️ خلص':''}<br>
+<span class="${m.payv=='دفع'?'paid':'unpaid'}">${m.payv}</span><br>
+<button class="small" onclick="toggle(${i})">غير الدفع</button>
+<button class="small del" onclick="del(${i})">مسح</button>
+</div>`;
 });
-document.getElementById('list').innerHTML=h;
+list.innerHTML = html || "<p style='text-align:center'>مفيش أعضاء لسه</p>";
 }
+show();
 </script>
 </body>
 </html>
