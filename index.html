@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFE GYM PLUS</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{background:#0F0F10;color:#fff;margin:0;padding:0;padding-bottom:100px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.logo{text-align:center;color:#C9A24B;font-weight:900;font-size:20px;line-height:1}
+.logo small{color:#fff;font-size:10px}
+.user img{width:42px;height:42px;border-radius:50%;border:2px solid #C9A24B;object-fit:cover}
+.bell{position:relative;background:#1C1C1E;padding:8px 10px;border-radius:50%;border:1px solid #333}
+.head{padding:0 16px;display:flex;justify-content:space-between;align-items:center}
+.head h1{font-size:32px;margin:0;border-bottom:3px solid #C9A24B}
+.card{margin:14px;background:#1C1C1E;border:1px solid #C9A24B;border-radius:18px;padding:14px}
+.card p{color:#aaa;font-size:13px}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #C9A24B;background:#0F0F10;color:#fff}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#C9A24B;color:#000;font-weight:bold;font-size:16px;cursor:pointer}
+.btn2{background:#0F0F10;color:#fff;border:1px solid #C9A24B;padding:10px 14px;border-radius:10px;cursor:pointer}
+.hidden{display:none}
+.nav{position:fixed;bottom:0;right:0;left:0;background:#0F0F10;border-top:1px solid #333;display:flex;justify-content:space-around;padding:10px 0}
+.nav button{background:none;border:0;color:#aaa;font-size:12px;cursor:pointer}
+.nav button.active{color:#000;background:#C9A24B;border-radius:12px;padding:6px 16px}
+.nav span{font-size:20px;display:block}
+.empty{border:1px dashed #C9A24B;border-radius:12px;padding:16px;text-align:center;color:#aaa;margin:10px 0}
+.emptyBox{background:#221d00;border:1px solid #C9A24B;padding:10px;border-radius:12px;font-size:13px;color:#E8C87A;margin-top:10px}
+.num{background:#C9A24B;color:#000;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.payBtn{background:#C9A24B;color:#000;border:0;padding:12px 16px;border-radius:12px;font-weight:bold}
+.progressBar{background:#333;height:8px;border-radius:20px;margin:0 16px;overflow:hidden}.progressBar div{width:33%;background:#C9A24B;height:100%}
+.cards{display:flex;gap:8px;padding:12px 16px}.mini{flex:1;background:#1C1C1E;border:1px solid #333;border-radius:14px;padding:12px;text-align:center}.mini b{font-size:20px}
+.chatHead{margin:0 16px;background:#1C1C1E;border:1px solid #333;border-radius:16px;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.lg{width:48px;height:48px;border-radius:50%;background:#C9A24B;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;text-align:center}
+.msg{display:flex;gap:8px;margin:10px 16px}.bubble{background:#1C1C1E;border:1px solid #333;padding:12px;border-radius:16px;max-width:82%;font-size:14px}
+.msg.me{flex-direction:row-reverse}.msg.me .bubble{background:#C9A24B;color:#000}
+.inputBar{margin:8px 16px;background:#1C1C1E;border:1px solid #333;border-radius:30px;padding:6px;display:flex;gap:6px}.inputBar input{flex:1;background:none;border:0;color:#fff;padding:10px;outline:none}
+.send{background:#C9A24B;border:0;width:38px;height:38px;border-radius:50%}
+.preview{width:100%;border-radius:12px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="bell">🔔</div><div class="logo">💪 LIFE GYM<br><small>PLUS</small></div><div class="user" onclick="show('account',document.getElementById('btn-acc'))"><img id="topImg" src="https://via.placeholder.com/100?text=👤"><span id="topName">ضيف</span></div></div>
+
+<!-- الرئيسية -->
+<div id="home">
+<div class="head"><div><h1>أهلاً بك في<br><span style="color:#C9A24B">LIFE GYM PLUS</span></h1><p style="color:#E8C87A">خطوتك الأولى نحو هدفك</p><p style="color:#aaa;font-size:12px">أكمل الخطوات التالية لتفعيل اشتراكك بالكامل، وسيبقى مدربك بمتابعتك مباشرة.</p></div><div style="text-align:center"><div style="width:92px;height:92px;border-radius:50%;border:8px solid #C9A24B;border-left-color:#333;border-top-color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center"><b>1</b><small>من 3</small></div><small>متبقي خطوتان</small></div></div>
+<div class="progressBar"><div></div></div><div style="display:flex;justify-content:space-between;padding:6px 16px;font-size:12px;color:#aaa"><span>33%</span><span>تقدم الإعداد</span></div>
+<div class="card"><div class="row"><div><h2>دفع الاشتراك</h2><p>إتمام الدفع لتفعيل اشتراكك</p></div><div style="font-size:28px">💳</div></div><div class="row" style="margin-top:10px"><button class="payBtn" onclick="alert('دفع آمن - فودافون كاش أو كارت')">600 EGP<br>ادفع الآن ›</button><p style="flex:1;text-align:center">🛡️ دفع آمن عبر فودافون كاش أو كارت</p><div class="num">01</div></div></div>
+<div class="card"><h2>رفع صور التقدم</h2><p>ارفع صورا واضحة من الأمام والجانب والخلف</p><div class="empty">📷 لسه مفيش صور - ارفع صورتك هنا<br><small>أمام - جانب - خلف</small></div><button class="btn2" onclick="document.getElementById('f1').click()">📷 رفع الصور</button><input id="f1" type="file" accept="image/*" multiple style="display:none" onchange="showImg(this,'p1')"><img id="p1" class="preview hidden"><div class="row" style="margin-top:8px"><span>🕐 لم يتم الرفع بعد</span><div class="num">02</div></div></div>
+<div class="card"><h2>رفع صورة <span style="color:#C9A24B">InBody</span> فقط</h2><p>صوّر ورقة نتيجة InBody الخاصة بك بوضوح</p><div style="text-align:center;padding:14px;border:1px dashed #C9A24B;border-radius:12px" onclick="document.getElementById('f2').click()">☁️ اضغط للرفع<br><small>JPG أو PNG</small></div><input id="f2" type="file" accept="image/*" style="display:none" onchange="showImg(this,'p2')"><img id="p2" class="preview hidden"><div class="emptyBox">ⓘ بدون إدخال الوزن يدوياً - وزنك هيظهر هنا لوحده بعد ما ترفع InBody</div><div class="row" style="margin-top:8px"><span></span><div class="num">03</div></div></div>
+</div>
+
+<!-- الوجبات - فاضية لحد ما الكابتن يبعت -->
+<div id="meals" class="hidden">
+<div class="head"><h1>الوجبات</h1><div style="background:#1C1C1E;border:1px solid #333;border-radius:20px;padding:8px 14px">📅 اليوم</div></div>
+<div class="card"><b>تقدمك اليوم</b><p>لسه مفيش وجبات - الكابتن لسه مبعتش</p><div style="background:#333;height:8px;border-radius:20px;overflow:hidden"><div style="width:0%;background:#C9A24B;height:100%"></div></div><p>🔥 <b>---</b> سعرة &nbsp; 💪 <b>---</b> بروتين &nbsp; 🥦 <b>---</b> ألياف</p><p>هدفك: <span id="goalTxt">---</span> - هيتحدد من InBody</p></div>
+<div class="empty">🍽️ لا توجد وجبات بعد<br><small>لما الكابتن يبعت وجباتك - هتظهر هنا بنفس الشكل ده</small></div>
+<button class="btn" style="margin:0 16px;width:calc(100% - 32px)" onclick="alert('اطلب من الكابتن يبعت وجباتك')">⚙️ اطلب وجباتك من الكابتن</button>
+</div>
+
+<!-- التقدم - فاضي مش فيك -->
+<div id="prog" class="hidden">
+<div class="head"><h1>التقدم</h1><div style="background:#1C1C1E;border:1px solid #333;border-radius:20px;padding:8px 14px">📅 آخر 30 يوم</div></div>
+<div class="cards"><div class="mini"><div style="font-size:24px">⚖️</div><small>الوزن الحالي</small><b id="wNow">---</b><div style="font-size:12px;color:#aaa">ارفع InBody</div></div><div class="mini"><div style="font-size:24px">🔥</div><small>نسبة الدهون</small><b id="fatNow">---</b><div style="font-size:12px;color:#aaa">ارفع InBody</div></div><div class="mini"><div style="font-size:24px">🎯</div><small>الهدف</small><b id="goalW">---</b><div style="font-size:11px;color:#aaa">هيتحدد من الكابتن</div></div></div>
+<div class="card"><b>تطور الوزن</b><p>لسه مفيش بيانات - ارفع InBody وصورك - الرسم هيترسم هنا لوحده</p><div class="empty">📈 الرسم هيظهر هنا بعد أول قياس</div></div>
+<div style="display:flex;justify-content:space-between;padding:16px"><b>صور التقدم</b><a href="#" style="color:#C9A24B;text-decoration:none">› عرض الكل</a></div>
+<div class="empty" style="margin:0 16px">🖼️ لم تقم بإضافة صور تقدم بعد<br><small>قارن رحلتك بصور قبل وبعد لمتابعة التطور بشكل أفضل</small></div>
+<button class="btn" style="margin:12px 16px;width:calc(100% - 32px)" onclick="document.getElementById('f1').click()">⊕ أضف صورة تقدم جديدة</button>
+</div>
+
+<!-- شات - التمرين بس من الادمن -->
+<div id="chat" class="hidden">
+<div class="chatHead"><div style="display:flex;gap:10px;align-items:center"><span>›</span><div class="lg">LG<br>LIFE GYM</div><div><b>LIFE GYM</b><small style="color:#aaa;display:block">محادثة خاصة</small><span style="color:#2ecc71;font-size:11px">● متصل الآن • فريق الدعم</span></div></div><div style="font-size:20px">📞 ⋮</div></div>
+<div style="text-align:center;margin:12px"><span style="background:#1C1C1E;padding:6px 16px;border-radius:20px;font-size:12px;color:#aaa">اليوم</span></div>
+<div class="msg"><div class="bubble">👋 مرحباً بك في LIFE GYM PLUS<br>أهلاً بك يا بطل، أنا فريق LIFE GYM.<br>كيف يمكنني مساعدتك اليوم في رحلتك؟<small style="color:#777;display:block">الآن</small></div></div>
+<div id="adminExercises" class="hidden"><div class="msg"><div class="bubble">بالتأكيد! إليك نظام أرنولد الكامل...<br>تابع الحلقات بالترتيب وحقق أهدافك.</div></div><div class="card"><b>فيديوهات نظام أرنولد</b><p>الحلقة 1: فلسفة أرنولد - 12:45<br>الحلقة 2: تمرين الصدر - 10:30<br>الحلقة 3: تمرين الظهر - 14:20</p></div><button class="btn" style="margin:0 16px;width:calc(100% - 32px)">📅 إنشاء جدول أرنولد الأسبوعي</button></div>
+<div style="margin:10px 16px;background:#221d00;border:1px dashed #C9A24B;padding:10px;border-radius:12px;font-size:12px;color:#E8C87A">🔒 التمرينات مش هتظهر - الا لما حساب الادمن / الكابتن يبعتها</div>
+<button class="btn2" style="margin:0 16px;width:calc(100% - 32px)" onclick="document.getElementById('adminExercises').classList.remove('hidden')">🧑‍🏫 محاكاة: الادمن بعت التمرين</button>
+<div class="inputBar"><span>+</span><input id="msgIn" placeholder="اكتب رسالتك..."><button class="send" onclick="alert('اتبعت ✅')">➤</button><span>📎</span></div>
+</div>
+
+<!-- حسابي - هو اللي بيملى بياناته -->
+<div id="account" class="hidden"><div class="card"><h2>👤 حسابي</h2><p>املى بياناتك هنا - وهتظهر في كل حتة في الابليكيشن لوحدها</p><label>اسمك:</label><input id="nameIn" placeholder="اكتب اسمك - مثال: ياسين" oninput="document.getElementById('topName').innerText=this.value||'ضيف'"><label>رقمك:</label><input placeholder="010xxxxxxxx"><label>هدفك:</label><select id="goalSel" onchange="document.getElementById('goalTxt').innerText=this.value"><option>--- اختار هدفك ---</option><option>زيادة عضلات</option><option>تخسيس</option><option>لياقة</option></select><label>🧾 صورة الدفع:</label><input type="file" accept="image/*" onchange="showImg(this,'payImg')"><img id="payImg" class="preview hidden"><label>📸 صورة التقدم:</label><input type="file" accept="image/*" onchange="showImg(this,'myProg')"><img id="myProg" class="preview hidden"><button class="btn" onclick="alert('اتحفظ يا بطل ✅ - دلوقتي اسمك وهدفك ظهروا في الابليكيشن')">حفظ حسابي</button></div></div>
+
+<div class="nav">
+<button class="active" onclick="show('home',this)">🏠<span>الرئيسية</span></button>
+<button onclick="show('meals',this)">🍴<span>الوجبات</span></button>
+<button onclick="show('prog',this)">📊<span>التقدم</span></button>
+<button onclick="show('chat',this)">💬<span>الشات</span></button>
+<button id="btn-acc" onclick="show('account',this)">👤<span>حسابي</span></button>
+</div>
+
+<script>
+function show(id,btn){
+['home','meals','prog','chat','account'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');window.scrollTo(0,0);
+}
+function showImg(inp,id){let f=inp.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{let im=document.getElementById(id);im.src=e.target.result;im.classList.remove('hidden')};r.readAsDataURL(f);}
+</script>
+</body>
+</html>
