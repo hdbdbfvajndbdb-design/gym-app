@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFE GYM</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;margin:0;padding:0;padding-bottom:85px}
+.top{background:#000;text-align:center;padding:18px 10px;border-bottom:2px solid #FFD700}
+.top h1{color:#FFD700;font-size:32px;margin:0;letter-spacing:3px}
+.top p{color:#fff;font-size:13px;margin:4px}
+.card{margin:12px;background:#111;border:1px solid #FFD700;border-radius:18px;padding:14px}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:14px;border:1px solid #FFD700}
+.card h2{color:#FFD700;margin:8px 0}
+.ex{background:#1a1a1a;border:1px solid #333;padding:12px;border-radius:12px;margin:10px 0}
+.ex b{color:#FFD700;font-size:17px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #FFD700;background:#000;color:#fff}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:#FFD700;color:#000;font-weight:bold;font-size:16px;cursor:pointer}
+.msg{background:#1a1a1a;padding:11px;border-radius:12px;margin:7px 0;border:1px solid #333}
+.msg.coach{border:1px solid #FFD700;background:#221d00}
+.hidden{display:none}
+.nav{position:fixed;bottom:0;right:0;left:0;background:#000;border-top:2px solid #FFD700;display:flex;justify-content:space-around;padding:8px 0}
+.nav button{background:none;border:0;color:#fff;font-size:12px;cursor:pointer}
+.nav button.active{color:#FFD700}
+.nav span{font-size:22px;display:block}
+.preview{width:100%;border-radius:12px;margin-top:8px;border:1px solid #FFD700}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #FFD700;padding:8px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>🏋️ LIFE GYM</h1>
+<p>اسود × دهبي - زي الصور بالظبط</p>
+</div>
+
+<!-- 1 شات -->
+<div id="chat" class="card">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800">
+<h2>💬 شات مع الكابتن</h2>
+<div class="msg coach"><b style="color:#FFD700">الكابتن:</b><br>النهاردة: ضهر + صدر<br>1- سحب أمامي 4×12<br>2- تجديف بار 4×10<br>3- بنش بار 4×10<br>4- بنش دمبل عالي 4×12</div>
+<div class="msg"><b>انت:</b> تمام يا كابتن 🔥</div>
+<input id="msgIn" placeholder="اكتب للكابتن...">
+<button class="btn" onclick="sendMsg()">ابعت للكابتن ➤</button>
+</div>
+
+<!-- 2 وجبات -->
+<div id="meals" class="card hidden">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800">
+<h2>🍗 الوجبات - الكابتن بيحددها</h2>
+<p>هدفك: <b style="color:#FFD700">ضخامة</b></p>
+<div class="ex"><b>فطار:</b> 4 بيض + شوفان + موز<br>450 سعرة - بروتين 30 - دهون 18</div>
+<div class="ex"><b>غدا:</b> صدر فراخ + رز + سلطة<br>650 سعرة - بروتين 55 - دهون 12</div>
+<div class="ex"><b>عشا:</b> تونة + بطاطس<br>400 سعرة - بروتين 35 - دهون 10</div>
+</div>
+
+<!-- 3 تقدم -->
+<div id="prog" class="card hidden">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800">
+<h2>📊 تقدمي - بالصور</h2>
+<label>📸 صورة قبل:</label>
+<input type="file" accept="image/*" onchange="showImg(this,'beforeImg')">
+<img id="beforeImg" class="preview hidden">
+<label>📸 صورة دلوقتي:</label>
+<input type="file" accept="image/*" onchange="showImg(this,'afterImg')">
+<img id="afterImg" class="preview hidden">
+<input id="w" type="number" placeholder="وزنك النهاردة كام؟">
+<button class="btn" onclick="saveW()">حفظ التقدم</button>
+<table><tr><th>التاريخ</th><th>الوزن</th></tr><tbody id="list"></tbody></table>
+<p id="progText" style="color:#FFD700;text-align:center"></p>
+</div>
+
+<!-- 4 حسابي -->
+<div id="account" class="card hidden">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800">
+<h2>👤 حسابي</h2>
+<label>اسمك:</label><input value="ياسين">
+<label>رقمك:</label><input value="01012345678">
+<label>هدفك:</label><select><option>ضخامة</option><option>تخسيس</option><option>لياقة</option></select>
+<label>🧾 صورة الدفع:</label>
+<input type="file" accept="image/*" onchange="showImg(this,'payImg')">
+<img id="payImg" class="preview hidden">
+<label>📸 صورة التقدم:</label>
+<input type="file" accept="image/*" onchange="showImg(this,'myProgImg')">
+<img id="myProgImg" class="preview hidden">
+<button class="btn" onclick="alert('اتحفظ يا بطل ✅')">حفظ حسابي</button>
+</div>
+
+<div class="nav">
+<button id="b-chat" class="active" onclick="show('chat','b-chat')"><span>💬</span>شات</button>
+<button id="b-meals" onclick="show('meals','b-meals')"><span>🍗</span>وجبات</button>
+<button id="b-prog" onclick="show('prog','b-prog')"><span>📊</span>تقدمي</button>
+<button id="b-account" onclick="show('account','b-account')"><span>👤</span>حسابي</button>
+</div>
+
+<script>
+function show(id,btn){
+['chat','meals','prog','account'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(btn).classList.add('active');
+}
+function sendMsg(){
+let v=document.getElementById('msgIn').value;
+if(!v) return;
+let d=document.createElement('div');d.className='msg';d.innerHTML='<b>انت:</b><br>'+v;
+document.getElementById('chatBox')||document.querySelector('#chat').appendChild(d);
+document.querySelector('#chat').appendChild(d);
+document.getElementById('msgIn').value='';
+}
+function showImg(inp,id){
+let f=inp.files[0];if(!f) return;
+let r=new FileReader();r.onload=e=>{let im=document.getElementById(id);im.src=e.target.result;im.classList.remove('hidden')};r.readAsDataURL(f);
+}
+let lastW=null;
+function saveW(){
+let w=document.getElementById('w').value;if(!w) return alert('اكتب وزنك');
+let d=new Date().toLocaleDateString('ar-EG');
+document.getElementById('list').innerHTML+=`<tr><td>${d}</td><td>${w} كجم</td></tr>`;
+if(lastW){let diff=w-lastW;document.getElementById('progText').innerText=diff>0?'زدت '+(diff)+' كجم 📈':diff<0?'خسيت '+(-diff)+' كجم 📉':'ثابت 👌';}
+lastW=w;document.getElementById('w').value='';alert('اتحفظ 💪');
+}
+</script>
+</body>
+</html>
